@@ -1,0 +1,16 @@
+---
+- name: Deploy the Flask app with Docker Compose
+  hosts: local
+  become: true
+  vars:
+    app_dir: "{{ lookup('env', 'HOME') }}/projects/hello-devops"
+  tasks:
+    - name: Pull the latest app image
+      ansible.builtin.command: docker compose pull
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Start the app with Docker Compose
+      ansible.builtin.command: docker compose up -d
+      args:
+        chdir: "{{ app_dir }}"
