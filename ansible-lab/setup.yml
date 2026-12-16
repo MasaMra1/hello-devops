@@ -1,0 +1,20 @@
+---
+- name: Set up my laptop
+  hosts: local
+  become: true
+  tasks:
+    - name: Install tree
+      ansible.builtin.apt:
+        name: tree
+        state: present
+
+    - name: Create the Ansible practice directory
+      ansible.builtin.file:
+        path: "{{ lookup('env', 'HOME') }}/ansible-practice"
+        state: directory
+        mode: "0755"
+    - name: Create a practice file
+      ansible.builtin.copy:
+        dest: "{{ lookup('env', 'HOME') }}/ansible-practice/hello.txt"
+        content: "Created by Ansible\n"
+        mode: "0644"
