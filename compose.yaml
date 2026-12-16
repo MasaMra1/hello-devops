@@ -1,0 +1,7 @@
+services:
+  web:
+    image: ghcr.io/masamra1/hello-devops:latest
+    container_name: hello-devops-compose
+    ports:
+      - "5002:5000"
+    restart: unless-stopped
