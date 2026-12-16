@@ -14,3 +14,12 @@
       ansible.builtin.command: docker compose up -d
       args:
         chdir: "{{ app_dir }}"
+
+    - name: Wait for the app health endpoint
+      ansible.builtin.uri:
+        url: http://127.0.0.1:5002/health
+        status_code: 200
+      register: health_result
+      retries: 10
+      delay: 2
+      until: health_result.status | default(0) == 200
