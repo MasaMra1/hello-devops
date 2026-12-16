@@ -1,0 +1,17 @@
+---
+- name: Prepare and verify the Flask app
+  hosts: local
+  vars:
+    app_dir: "{{ lookup('env', 'HOME') }}/projects/hello-devops"
+  tasks:
+    - name: Install project dependencies in its virtual environment
+      ansible.builtin.pip:
+        requirements: "{{ app_dir }}/requirements.txt"
+        virtualenv: "{{ app_dir }}/.venv"
+        virtualenv_command: python3 -m venv
+
+    - name: Run the app tests
+      ansible.builtin.command: "{{ app_dir }}/.venv/bin/pytest"
+      args:
+        chdir: "{{ app_dir }}"
+      changed_when: false
